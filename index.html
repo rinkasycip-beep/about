@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — SyCip Integrative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2A41;
+    --maroon: #7B1C2E;
+    --teal: #2A9D8F;
+    --ink-soft: rgba(27, 42, 65, 0.72);
+    --hairline: rgba(27, 42, 65, 0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+  }
+
+  body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 8px 20px 32px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 5vw, 38px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .title-line {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--maroon);
+    margin-bottom: 4px;
+  }
+
+  .cred-line {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+
+  p.body {
+    font-size: 15.5px;
+    font-weight: 300;
+    line-height: 1.78;
+    margin-bottom: 18px;
+    color: var(--navy);
+  }
+
+  .hl { font-weight: 500; color: var(--maroon); }
+  .hl-soft { font-weight: 500; color: var(--navy); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--hairline);
+    margin: 28px 0 24px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .supports { list-style: none; margin-bottom: 18px; }
+
+  .supports li {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.65;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .supports li:last-child { border-bottom: none; }
+
+  .supports .ring {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--maroon);
+    border-radius: 50%;
+    position: relative;
+    top: 1px;
+  }
+
+  .method-inline {
+    font-family: 'Playfair Display', serif;
+    font-size: 16.5px;
+    white-space: nowrap;
+  }
+
+  .method-inline .arrow { color: var(--teal); }
+
+  .cta {
+    margin-top: 30px;
+    padding: 26px 24px;
+    border: 1px solid var(--hairline);
+    text-align: center;
+  }
+
+  .cta-head {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+
+  .cta-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--maroon);
+    color: #FAF7F2;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    transition: background 0.2s ease;
+  }
+
+  .cta-btn:hover, .cta-btn:focus-visible { background: var(--navy); }
+  .cta-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="main">
+
+  <p class="eyebrow">About the practice</p>
+
+  <h1>Rinka SyCip</h1>
+  <p class="title-line">Integrative Health &amp; Lifestyle Medicine Practitioner</p>
+  <p class="cred-line">M.Th., IPHM &middot; Neuroscience-Based Coaching &middot; Certified Neurodiversity Practitioner</p>
+
+  <p class="body">Rinka SyCip is an <span class="hl">Integrative Health and Lifestyle Medicine Practitioner</span>. Her practice is <span class="hl">neuroscience-based performance and wellness coaching</span>.</p>
+
+  <p class="body">She is a <span class="hl">Certified Neuroscience Coach</span> and a <span class="hl">Certified Neurodiversity Practitioner</span> (ADHD / Autism / AuDHD), certified by the International Practitioners of Holistic Medicine (IPHM, UK) and the International Association of Therapists (IAOTH). She holds a Master&rsquo;s in Theology and a certificate in <span class="hl">Lifestyle Medicine Coaching from Harvard Medical School</span>, and was awarded a <span class="hl-soft">Merit Scholarship</span> to an Advanced Lifestyle Oncology program under the scientific sponsorship of <span class="hl-soft">MASCC</span> (Multinational Association of Supportive Care in Cancer) and the <span class="hl-soft">International Cancer Rehabilitation Foundation (ICRF)</span>.</p>
+
+  <p class="body">These credentials formalize a path she has walked for years. In 2015, before any formal training, she and her husband &mdash; both <span class="hl">late-diagnosed ASD and ADHD</span> &mdash; built their own stability toolkit while navigating chronic stress, burnout cycles, energy collapse, and nervous system volatility. <span class="hl">In helping immediate family members manage chronic illness as well, the practice grew organically out of what helped those closest to her &mdash; refined in real households, under real conditions, long before it had a name.</span></p>
+
+  <p class="body">She works with <span class="hl">late-diagnosed adults</span>, <span class="hl">families of neurodivergent individuals</span>, and <span class="hl">professionals who function at a high level yet live near burnout</span>.</p>
+
+  <hr class="divider">
+
+  <p class="section-label">She supports</p>
+  <ul class="supports">
+    <li><span class="ring"></span><span>Late-diagnosed or self-identified neurodivergent adults in <span class="hl-soft">burnout, shutdown, or cognitive drain</span></span></li>
+    <li><span class="ring"></span><span>Parents and families seeking <span class="hl-soft">non-shaming ways</span> to understand and support neurodivergent loved ones</span></li>
+    <li><span class="ring"></span><span>Executives, creatives, and knowledge workers who have relied on <span class="hl-soft">masking</span> as their primary adaptation</span></li>
+    <li><span class="ring"></span><span>Individuals carrying <span class="hl-soft">chronic stress, chronic illness, dysautonomia patterns, or systemic symptoms</span> unresolved by standard care</span></li>
+  </ul>
+
+  <hr class="divider">
+
+  <p class="body">Clients often arrive after exhausting traditional options. Coaching is <span class="hl">customized, longitudinal</span>, and structured to hold through flare-ups, meltdowns, and chronic stress &mdash; <span class="hl-soft">without forcing neurotypical assumptions onto neurodivergent lives</span>. Every engagement moves through <span class="method-inline">Regulate <span class="arrow">&rarr;</span> Scaffold <span class="arrow">&rarr;</span> Sustain</span>: first the nervous system finds its footing, then structures are built around what works, then the gains become a way of living.</p>
+
+  <p class="body">Her background in theology informs the way she works with <span class="hl">meaning, purpose, and internal orientation</span>. It adds a layer to coaching that accounts for spiritual coherence, personal conviction, integrity, and the deeper narratives that shape resilience.</p>
+
+  <div class="cta">
+    <p class="cta-head">Not sure where to start?</p>
+    <p class="cta-sub">Come as you are. The screening assessments do the mapping for us.</p>
+    <a class="cta-btn" href="https://www.tidycal.com/rinkasycip" target="_blank" rel="noopener">Book a scoping session</a>
+  </div>
+
+</div>
+
+<script>
+  function sendHeight() {
+    var h = document.getElementById('main').scrollHeight + 40;
+    window.parent.postMessage({ frameHeight: h }, '*');
+  }
+  sendHeight();
+  window.addEventListener('resize', sendHeight);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(sendHeight);
+  } else {
+    setTimeout(sendHeight, 800);
+  }
+</script>
+</body>
+</html>
