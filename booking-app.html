@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking &amp; Access Agreements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2A41;
+    --maroon: #7B1C2E;
+    --teal: #2A9D8F;
+    --ink-soft: rgba(27, 42, 65, 0.72);
+    --hairline: rgba(27, 42, 65, 0.16);
+    --paper: #FAF7F2;
+    --amber: #B8722A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+  }
+
+  body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: clamp(26px, 5vw, 36px);
+    line-height: 1.18;
+    margin-bottom: 10px;
+  }
+
+  .lede {
+    font-size: 15.5px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 620px;
+    margin-bottom: 28px;
+  }
+
+  .lede .hl { color: var(--maroon); font-weight: 500; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 28px;
+  }
+
+  .tab-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    background: none;
+    border: none;
+    padding: 12px 4px;
+    margin-right: 26px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    position: relative;
+    top: 1px;
+  }
+
+  .tab-btn.active { color: var(--maroon); border-bottom-color: var(--maroon); }
+  .tab-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .demo-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 300;
+    margin: -14px 0 26px;
+  }
+
+  /* Cards */
+  .card {
+    border: 1px solid var(--hairline);
+    background: #fff;
+    padding: 22px 22px;
+    margin-bottom: 20px;
+  }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 19px;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 16px;
+    margin: 18px 0 8px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  p.body, li.body {
+    font-size: 14.5px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin-bottom: 4px;
+  }
+
+  .steps li {
+    counter-increment: step;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    padding: 8px 0 8px 34px;
+    position: relative;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .steps li:last-child { border-bottom: none; }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--maroon);
+    color: var(--maroon);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .policy-box {
+    border-left: 3px solid var(--amber);
+    background: rgba(184, 114, 42, 0.06);
+    padding: 14px 16px;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.65;
+    margin-bottom: 4px;
+  }
+
+  .policy-box .hl { color: var(--maroon); font-weight: 500; }
+
+  .disclosure-box {
+    border-left: 3px solid var(--teal);
+    background: rgba(42, 157, 143, 0.06);
+    padding: 14px 16px;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  /* Forms */
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+
+  .field { margin-bottom: 16px; }
+  .field-hint { font-size: 11.5px; color: var(--ink-soft); font-weight: 300; margin-top: 4px; }
+
+  input[type="text"], input[type="email"], input[type="date"], select, textarea {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--navy);
+    background: #fff;
+    border: 1px solid var(--hairline);
+    padding: 10px 12px;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 1px;
+    border-color: var(--teal);
+  }
+
+  textarea { resize: vertical; min-height: 64px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 540px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--maroon);
+    color: #FAF7F2;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 11px 22px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .btn:hover, .btn:focus-visible { background: var(--navy); }
+  .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+  .btn-ghost {
+    background: none;
+    color: var(--navy);
+    border: 1px solid var(--hairline);
+  }
+
+  .btn-ghost:hover { background: var(--hairline); }
+
+  .btn-decline {
+    background: none;
+    color: var(--maroon);
+    border: 1px solid var(--maroon);
+  }
+
+  .btn-decline:hover { background: var(--maroon); color: #fff; }
+
+  .btn-sm { padding: 8px 16px; font-size: 11.5px; }
+
+  /* Request cards */
+  .req-card {
+    border: 1px solid var(--hairline);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+
+  .req-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .req-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .badge-pending { background: rgba(184, 114, 42, 0.14); color: var(--amber); }
+  .badge-approved { background: rgba(42, 157, 143, 0.14); color: var(--teal); }
+  .badge-confirmed { background: rgba(27, 42, 65, 0.1); color: var(--navy); }
+  .badge-declined { background: rgba(123, 28, 46, 0.1); color: var(--maroon); }
+
+  .req-meta {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .date-choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 300;
+    padding: 6px 0;
+  }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+
+  .empty-note {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    font-style: italic;
+    padding: 10px 0;
+  }
+
+  /* Agreement document */
+  .agreement {
+    border: 1px solid var(--hairline);
+    padding: 20px;
+    margin-top: 14px;
+    background: var(--paper);
+  }
+
+  .agreement h3 {
+    margin-top: 16px;
+  }
+
+  .agreement h3:first-child { margin-top: 0; }
+
+  .agreement ul { list-style: none; margin-bottom: 6px; }
+  .agreement ul li {
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.6;
+    padding: 4px 0 4px 16px;
+    position: relative;
+  }
+  .agreement ul li::before {
+    content: "\2013";
+    position: absolute;
+    left: 0;
+    color: var(--maroon);
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 16px 0;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .checkbox-row input { margin-top: 3px; width: auto; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--hairline);
+    margin: 24px 0;
+  }
+
+  .footnote {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--navy);
+    color: #FAF7F2;
+    font-size: 13px;
+    padding: 11px 20px;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .toast { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="main">
+
+  <p class="eyebrow">Concept prototype</p>
+  <h1>Booking &amp; access agreements, in black and white</h1>
+  <p class="lede">A booking flow built for neurodivergent professionals who don't want to negotiate accommodations out loud, or disclose a diagnosis to get them. Clients propose dates without ever seeing a calendar. Approval automatically attaches a <span class="hl">standing technical rider</span> and cancellation terms as a written agreement &mdash; not a conversation.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="client" role="tab" aria-selected="true">Request a Booking</button>
+    <button class="tab-btn" data-tab="pro" role="tab" aria-selected="false">Professional Dashboard</button>
+  </div>
+  <p class="demo-note">Demo only &mdash; both tabs share the same browser storage so you can switch perspectives and watch a request move through the flow. Nothing here leaves your device.</p>
+
+  <!-- CLIENT TAB -->
+  <section id="tab-client" class="tab-panel active">
+
+    <div class="card">
+      <p class="section-label">How this works</p>
+      <ol class="steps">
+        <li>You propose up to three dates. You never see the professional's actual calendar or reasons for availability.</li>
+        <li>The request sits as <strong>pending</strong> until the professional approves a date &mdash; no back-and-forth required to get there.</li>
+        <li>On approval, a booking agreement is generated automatically, with the professional's standing technical rider and cancellation terms already attached.</li>
+        <li>You review and confirm the agreement. That confirmation is the contract &mdash; in writing, not a verbal understanding.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <p class="section-label">Standing terms (apply to every booking)</p>
+      <div class="policy-box" style="margin-bottom:10px;">
+        <span class="hl">Changes:</span> <span id="policy-change-fee-client">&mdash;</span>
+      </div>
+      <div class="policy-box">
+        <span class="hl">Cancellation:</span> <span id="policy-cancel-client">&mdash;</span>
+      </div>
+      <p class="field-hint" style="margin-top:10px;">Holding area, dietary/allergy handling, and entourage requirements are part of the rider and are shown once your date is approved &mdash; see the Professional Dashboard tab to view or edit them in this demo.</p>
+    </div>
+
+    <div class="card">
+      <h2>Propose a booking</h2>
+      <form id="request-form">
+        <div class="grid-2">
+          <div class="field">
+            <label for="r-name">Your name</label>
+            <input type="text" id="r-name" required>
+          </div>
+          <div class="field">
+            <label for="r-email">Email</label>
+            <input type="email" id="r-email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="r-org">Organization (optional)</label>
+          <input type="text" id="r-org">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="r-type">Event type</label>
+            <select id="r-type">
+              <option>Keynote / talk</option>
+              <option>Panel</option>
+              <option>Workshop</option>
+              <option>Consulting engagement</option>
+              <option>Media / interview</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="r-budget">Proposed rate / budget</label>
+            <input type="text" id="r-budget" placeholder="e.g. $2,500">
+          </div>
+        </div>
+        <div class="field">
+          <label for="r-location">Location or format</label>
+          <input type="text" id="r-location" placeholder="e.g. In-person, Chicago / Virtual">
+        </div>
+        <div class="field">
+          <label for="r-desc">Tell us about the event</label>
+          <textarea id="r-desc" placeholder="Audience, purpose, format, anything useful for a decision."></textarea>
+        </div>
+        <p class="section-label" style="margin-top:6px;">Proposed dates</p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="r-date1">1st choice</label>
+            <input type="date" id="r-date1" required>
+          </div>
+          <div class="field">
+            <label for="r-date2">2nd choice (optional)</label>
+            <input type="date" id="r-date2">
+          </div>
+        </div>
+        <div class="field">
+          <label for="r-date3">3rd choice (optional)</label>
+          <input type="date" id="r-date3">
+        </div>
+        <button type="submit" class="btn">Submit request</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Your requests</h2>
+      <div id="client-requests"></div>
+    </div>
+
+  </section>
+
+  <!-- PROFESSIONAL TAB -->
+  <section id="tab-pro" class="tab-panel">
+
+    <div class="card">
+      <p class="section-label">Rider profile &mdash; applies automatically to every approved booking</p>
+      <p class="body">Set this up once. Every time you approve a request, this exact rider and these exact terms are attached to the agreement &mdash; no need to restate or re-negotiate them per booking, and no need to explain why.</p>
+      <form id="rider-form">
+        <h3>Holding area</h3>
+        <div class="field">
+          <label for="rp-space">Space</label>
+          <textarea id="rp-space"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="rp-seating">Seating</label>
+            <textarea id="rp-seating"></textarea>
+          </div>
+          <div class="field">
+            <label for="rp-food">Food</label>
+            <textarea id="rp-food"></textarea>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rp-water">Water</label>
+          <textarea id="rp-water"></textarea>
+        </div>
+        <div class="field">
+          <label for="rp-dietary">Dietary restrictions &amp; allergies</label>
+          <textarea id="rp-dietary"></textarea>
+        </div>
+
+        <h3>Standard entourage</h3>
+        <div class="field">
+          <label for="rp-ent1">Wardrobe / personal support</label>
+          <textarea id="rp-ent1"></textarea>
+        </div>
+        <div class="field">
+          <label for="rp-ent2">Technical assistant</label>
+          <textarea id="rp-ent2"></textarea>
+        </div>
+
+        <h3>Changes &amp; cancellation</h3>
+        <div class="field">
+          <label for="rp-changefee">Change / kill fee</label>
+          <textarea id="rp-changefee"></textarea>
+        </div>
+        <div class="field">
+          <label for="rp-cancel">Late cancellation policy</label>
+          <textarea id="rp-cancel"></textarea>
+        </div>
+
+        <h3>Disclosure statement</h3>
+        <div class="field">
+          <label for="rp-disclosure">Shown on every agreement</label>
+          <textarea id="rp-disclosure"></textarea>
+        </div>
+
+        <button type="submit" class="btn">Save rider profile</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Incoming requests</h2>
+      <div id="pro-requests"></div>
+    </div>
+
+  </section>
+
+  <p class="footnote">This is a working front-end prototype (no backend, no payments, no e-signature) meant to demonstrate the concept end to end: requests are stored only in this browser's local storage. A production version would need real authentication for the professional's dashboard, a server-side record of agreements, and an actual e-signature / payment step before a booking is legally binding.</p>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var STORAGE_REQUESTS = 'nd_booking_requests';
+  var STORAGE_RIDER = 'nd_booking_rider_profile';
+
+  var DEFAULT_RIDER = {
+    space: 'A private, quiet holding space, separate from the general audience or guest area, available from arrival until departure.',
+    seating: 'Two comfortable seats (armchair or sofa preferred over hard folding chairs).',
+    food: 'Simple, unseasoned food options available on arrival. No strong-smelling food brought into the holding area.',
+    water: 'Still water at room temperature, available at all times.',
+    dietary: 'Dietary restrictions and allergies are confirmed in advance and must be accommodated exactly as specified. No substitutions without prior written confirmation.',
+    ent1: 'Included as a plus-one on every booking, regardless of event size.',
+    ent2: 'Included as a plus-one on every booking to manage AV/tech needs on site.',
+    changefee: 'Any change to the confirmed date, time, format, or scope after approval is subject to a kill fee of 25% of the agreed rate.',
+    cancel: 'Cancellations made 24 hours or less before the event are billed at 100% of the agreed rate.',
+    disclosure: 'All accommodations in this rider are standing contractual terms. Disclosure of diagnosis or medical information is never required to receive them.'
+  };
+
+  function loadRider() {
+    try {
+      var raw = localStorage.getItem(STORAGE_RIDER);
+      if (raw) return Object.assign({}, DEFAULT_RIDER, JSON.parse(raw));
+    } catch (e) {}
+    return Object.assign({}, DEFAULT_RIDER);
+  }
+
+  function saveRider(profile) {
+    localStorage.setItem(STORAGE_RIDER, JSON.stringify(profile));
+  }
+
+  function loadRequests() {
+    try {
+      var raw = localStorage.getItem(STORAGE_REQUESTS);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return [];
+  }
+
+  function saveRequests(list) {
+    localStorage.setItem(STORAGE_REQUESTS, JSON.stringify(list));
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T00:00:00');
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  var rider = loadRider();
+  var requests = loadRequests();
+
+  // ---- Tabs ----
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---- Rider form ----
+  var riderFields = ['space', 'seating', 'food', 'water', 'dietary', 'ent1', 'ent2', 'changefee', 'cancel', 'disclosure'];
+  function populateRiderForm() {
+    riderFields.forEach(function (key) {
+      var el = document.getElementById('rp-' + key);
+      if (el) el.value = rider[key];
+    });
+  }
+  populateRiderForm();
+
+  function refreshClientPolicyText() {
+    document.getElementById('policy-change-fee-client').textContent = rider.changefee;
+    document.getElementById('policy-cancel-client').textContent = rider.cancel;
+  }
+  refreshClientPolicyText();
+
+  document.getElementById('rider-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    riderFields.forEach(function (key) {
+      var el = document.getElementById('rp-' + key);
+      if (el) rider[key] = el.value.trim();
+    });
+    saveRider(rider);
+    refreshClientPolicyText();
+    renderProRequests();
+    toast('Rider profile saved.');
+  });
+
+  // ---- Request form ----
+  document.getElementById('request-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('r-name').value.trim();
+    var email = document.getElementById('r-email').value.trim();
+    var date1 = document.getElementById('r-date1').value;
+    if (!name || !email || !date1) return;
+
+    var dates = [date1, document.getElementById('r-date2').value, document.getElementById('r-date3').value].filter(Boolean);
+
+    var req = {
+      id: 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      clientName: name,
+      clientEmail: email,
+      org: document.getElementById('r-org').value.trim(),
+      eventType: document.getElementById('r-type').value,
+      budget: document.getElementById('r-budget').value.trim(),
+      location: document.getElementById('r-location').value.trim(),
+      description: document.getElementById('r-desc').value.trim(),
+      proposedDates: dates,
+      status: 'pending',
+      confirmedDate: null,
+      declineReason: '',
+      createdAt: new Date().toISOString(),
+      agreementAccepted: false
+    };
+
+    requests.unshift(req);
+    saveRequests(requests);
+    e.target.reset();
+    renderClientRequests();
+    renderProRequests();
+    toast('Request submitted. It now shows as pending.');
+  });
+
+  // ---- Rendering: client-side requests ----
+  function statusBadge(status) {
+    var map = {
+      pending: ['badge-pending', 'Pending approval'],
+      approved: ['badge-approved', 'Approved — awaiting your confirmation'],
+      confirmed: ['badge-confirmed', 'Confirmed'],
+      declined: ['badge-declined', 'Declined']
+    };
+    var m = map[status] || map.pending;
+    return '<span class="badge ' + m[0] + '">' + m[1] + '</span>';
+  }
+
+  function buildAgreementHtml(req) {
+    var rate = req.budget ? escapeHtml(req.budget) : 'as proposed';
+    return '' +
+      '<div class="agreement">' +
+        '<h3>Booking Agreement &amp; Technical Rider</h3>' +
+        '<p class="body"><strong>' + escapeHtml(req.clientName) + '</strong>' + (req.org ? ' (' + escapeHtml(req.org) + ')' : '') + ' &mdash; ' + escapeHtml(req.eventType) + '</p>' +
+        '<p class="body">Confirmed date: <strong>' + formatDate(req.confirmedDate) + '</strong>' + (req.location ? ' &middot; ' + escapeHtml(req.location) : '') + '</p>' +
+        '<p class="body">Agreed rate: <strong>' + rate + '</strong></p>' +
+
+        '<h3>Holding area</h3>' +
+        '<ul>' +
+          '<li><strong>Space:</strong> ' + escapeHtml(rider.space) + '</li>' +
+          '<li><strong>Seating:</strong> ' + escapeHtml(rider.seating) + '</li>' +
+          '<li><strong>Food:</strong> ' + escapeHtml(rider.food) + '</li>' +
+          '<li><strong>Water:</strong> ' + escapeHtml(rider.water) + '</li>' +
+        '</ul>' +
+
+        '<h3>Dietary restrictions &amp; allergies</h3>' +
+        '<p class="body">' + escapeHtml(rider.dietary) + '</p>' +
+
+        '<h3>Standard entourage</h3>' +
+        '<ul>' +
+          '<li><strong>Wardrobe / personal support (+1):</strong> ' + escapeHtml(rider.ent1) + '</li>' +
+          '<li><strong>Technical assistant (+1):</strong> ' + escapeHtml(rider.ent2) + '</li>' +
+        '</ul>' +
+
+        '<h3>Changes &amp; cancellation</h3>' +
+        '<ul>' +
+          '<li>' + escapeHtml(rider.changefee) + '</li>' +
+          '<li>' + escapeHtml(rider.cancel) + '</li>' +
+        '</ul>' +
+
+        '<h3>Accommodation &amp; disclosure</h3>' +
+        '<div class="disclosure-box">' + escapeHtml(rider.disclosure) + '</div>' +
+      '</div>';
+  }
+
+  function renderClientRequests() {
+    var container = document.getElementById('client-requests');
+    if (!requests.length) {
+      container.innerHTML = '<p class="empty-note">No requests yet. Submit one above to see it move through the flow.</p>';
+      return;
+    }
+    container.innerHTML = requests.map(function (req) {
+      var body = '';
+      if (req.status === 'approved') {
+        body = buildAgreementHtml(req) +
+          '<div class="checkbox-row">' +
+            '<input type="checkbox" id="accept-' + req.id + '">' +
+            '<label for="accept-' + req.id + '" style="font-size:13.5px;font-weight:300;margin-bottom:0;text-transform:none;letter-spacing:0;">I have read the rider and agreement terms above and agree to them as the booking contract.</label>' +
+          '</div>' +
+          '<div class="actions">' +
+            '<button class="btn btn-sm" data-action="confirm" data-id="' + req.id + '">Confirm booking</button>' +
+          '</div>';
+      } else if (req.status === 'confirmed') {
+        body = buildAgreementHtml(req) +
+          '<div class="actions">' +
+            '<button class="btn btn-ghost btn-sm" data-action="print" data-id="' + req.id + '">Print agreement</button>' +
+          '</div>';
+      } else if (req.status === 'declined') {
+        body = '<p class="body" style="font-style:italic;">' + (req.declineReason ? escapeHtml(req.declineReason) : 'No reason given.') + '</p>';
+      } else {
+        body = '<p class="body">Proposed: ' + req.proposedDates.map(formatDate).join(' &middot; ') + '</p>';
+      }
+      return '' +
+        '<div class="req-card">' +
+          '<div class="req-head">' +
+            '<span class="req-title">' + escapeHtml(req.eventType) + '</span>' +
+            statusBadge(req.status) +
+          '</div>' +
+          '<div class="req-meta">Submitted ' + formatDate(req.createdAt.slice(0, 10)) + (req.budget ? ' &middot; ' + escapeHtml(req.budget) : '') + '</div>' +
+          body +
+        '</div>';
+    }).join('');
+  }
+
+  // ---- Rendering: professional-side requests ----
+  function renderProRequests() {
+    var container = document.getElementById('pro-requests');
+    if (!requests.length) {
+      container.innerHTML = '<p class="empty-note">No requests yet. Submit one from the "Request a Booking" tab to test the approval flow.</p>';
+      return;
+    }
+    container.innerHTML = requests.map(function (req) {
+      var head = '' +
+        '<div class="req-head">' +
+          '<span class="req-title">' + escapeHtml(req.clientName) + (req.org ? ' &middot; ' + escapeHtml(req.org) : '') + '</span>' +
+          statusBadge(req.status) +
+        '</div>' +
+        '<div class="req-meta">' + escapeHtml(req.eventType) + (req.location ? ' &middot; ' + escapeHtml(req.location) : '') + (req.budget ? ' &middot; ' + escapeHtml(req.budget) : '') + '</div>' +
+        (req.description ? '<p class="body">' + escapeHtml(req.description) + '</p>' : '');
+
+      var body = '';
+      if (req.status === 'pending') {
+        body = '<p class="field-hint" style="margin-bottom:6px;">Choose which proposed date to approve:</p>' +
+          req.proposedDates.map(function (d, i) {
+            return '<label class="date-choice"><input type="radio" name="date-' + req.id + '" value="' + d + '"' + (i === 0 ? ' checked' : '') + '> ' + formatDate(d) + '</label>';
+          }).join('') +
+          '<div class="actions">' +
+            '<button class="btn btn-sm" data-action="approve" data-id="' + req.id + '">Approve</button>' +
+            '<button class="btn btn-decline btn-sm" data-action="decline" data-id="' + req.id + '">Decline</button>' +
+          '</div>';
+      } else if (req.status === 'approved') {
+        body = '<p class="body">Waiting on the client to confirm the agreement for <strong>' + formatDate(req.confirmedDate) + '</strong>.</p>';
+      } else if (req.status === 'confirmed') {
+        body = '<p class="body">Confirmed for <strong>' + formatDate(req.confirmedDate) + '</strong>. Rider and terms are attached.</p>';
+      } else if (req.status === 'declined') {
+        body = '<p class="body" style="font-style:italic;">Declined' + (req.declineReason ? ': ' + escapeHtml(req.declineReason) : '.') + '</p>';
+      }
+
+      return '<div class="req-card">' + head + body + '</div>';
+    }).join('');
+  }
+
+  // ---- Actions (event delegation) ----
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    var id = btn.dataset.id;
+    var req = requests.find(function (r) { return r.id === id; });
+    if (!req) return;
+
+    if (btn.dataset.action === 'approve') {
+      var picked = document.querySelector('input[name="date-' + id + '"]:checked');
+      req.confirmedDate = picked ? picked.value : req.proposedDates[0];
+      req.status = 'approved';
+      saveRequests(requests);
+      renderProRequests();
+      renderClientRequests();
+      toast('Approved. The client can now review and confirm the agreement.');
+    }
+
+    if (btn.dataset.action === 'decline') {
+      var reason = window.prompt('Optional note to the client on why this is declined:', '');
+      req.status = 'declined';
+      req.declineReason = reason || '';
+      saveRequests(requests);
+      renderProRequests();
+      renderClientRequests();
+      toast('Request declined.');
+    }
+
+    if (btn.dataset.action === 'confirm') {
+      var checkbox = document.getElementById('accept-' + id);
+      if (!checkbox || !checkbox.checked) {
+        toast('Please check the agreement box first.');
+        return;
+      }
+      req.status = 'confirmed';
+      req.agreementAccepted = true;
+      saveRequests(requests);
+      renderClientRequests();
+      renderProRequests();
+      toast('Booking confirmed. This agreement is now the contract of record.');
+    }
+
+    if (btn.dataset.action === 'print') {
+      var w = window.open('', '_blank');
+      w.document.write('<html><head><title>Booking Agreement</title><style>body{font-family:DM Sans, sans-serif;max-width:640px;margin:40px auto;color:#1B2A41;} h3{font-family:Georgia, serif;} ul{padding-left:18px;}</style></head><body>' + buildAgreementHtml(req) + '</body></html>');
+      w.document.close();
+      w.print();
+    }
+  });
+
+  renderClientRequests();
+  renderProRequests();
+
+  function sendHeight() {
+    var h = document.getElementById('main').scrollHeight + 40;
+    window.parent.postMessage({ frameHeight: h }, '*');
+  }
+  sendHeight();
+  window.addEventListener('resize', sendHeight);
+  setInterval(sendHeight, 1000);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(sendHeight);
+  } else {
+    setTimeout(sendHeight, 800);
+  }
+})();
+</script>
+</body>
+</html>
