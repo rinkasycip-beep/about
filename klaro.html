@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KLARO — Booking Summary Generator</title>
+<meta name="description" content="KLARO builds a clear, professional one-page booking summary for Philippine production freelancers — fee, payment terms, and accommodations, spelled out upfront.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF7F1;
+    --surface: #FFFFFF;
+    --ink: #22201B;
+    --ink-soft: rgba(34, 32, 27, 0.68);
+    --ink-faint: rgba(34, 32, 27, 0.46);
+    --amber: #A8701F;
+    --amber-deep: #7A4F14;
+    --teal: #2A8C82;
+    --teal-bg: rgba(42, 140, 130, 0.09);
+    --line: rgba(34, 32, 27, 0.15);
+    --line-soft: rgba(34, 32, 27, 0.08);
+    --focus: #2A8C82;
+    --danger: #8A3B2C;
+    --radius: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140F;
+      --surface: #211D16;
+      --ink: #F2ECE0;
+      --ink-soft: rgba(242, 236, 224, 0.72);
+      --ink-faint: rgba(242, 236, 224, 0.48);
+      --amber: #D9A552;
+      --amber-deep: #E8BE78;
+      --teal: #5BC2B6;
+      --teal-bg: rgba(91, 194, 182, 0.12);
+      --line: rgba(242, 236, 224, 0.16);
+      --line-soft: rgba(242, 236, 224, 0.09);
+      --focus: #5BC2B6;
+      --danger: #E08669;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  body { min-height: 100vh; }
+
+  a { color: var(--teal); }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 10px 16px;
+    z-index: 100;
+    border-radius: 0 0 8px 0;
+  }
+  .skip-link:focus { left: 0; }
+
+  header.site {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 24px;
+  }
+
+  .brand {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  .wordmark {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 25px;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+  .wordmark .k-accent { color: var(--amber); }
+  .wordmark sup {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--teal);
+    letter-spacing: 0.1em;
+    margin-left: 8px;
+    text-transform: uppercase;
+    position: relative;
+    top: -10px;
+  }
+
+  .tagline {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    font-weight: 300;
+    max-width: 440px;
+  }
+
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+  }
+
+  .intro {
+    max-width: 720px;
+    margin-bottom: 28px;
+  }
+
+  .intro p {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .intro strong { color: var(--ink); font-weight: 500; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 460px);
+    gap: 28px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- form ---------- */
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  form.builder { padding: 8px 26px 26px; }
+
+  fieldset {
+    border: none;
+    border-bottom: 1px solid var(--line-soft);
+    padding: 22px 0;
+  }
+  fieldset:last-of-type { border-bottom: none; padding-bottom: 6px; }
+
+  legend {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: 4px;
+    float: left;
+    width: 100%;
+  }
+
+  .legend-note {
+    font-size: 12.5px;
+    font-weight: 300;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+    line-height: 1.5;
+    clear: both;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .field-row.thirds { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 520px) {
+    .field-row, .field-row.thirds { grid-template-columns: 1fr; }
+  }
+
+  .field {
+    margin-top: 14px;
+  }
+  fieldset > .field:first-of-type,
+  fieldset > .field-row:first-of-type { margin-top: 0; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+
+  label .req { color: var(--danger); margin-left: 2px; }
+  label .opt { color: var(--ink-faint); font-weight: 300; font-size: 11.5px; margin-left: 4px; }
+
+  .hint {
+    font-size: 11.5px;
+    font-weight: 300;
+    color: var(--ink-faint);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 9px 11px;
+  }
+
+  textarea { resize: vertical; min-height: 62px; line-height: 1.5; }
+
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-faint) 50%), linear-gradient(135deg, var(--ink-faint) 50%, transparent 50%); background-position: calc(100% - 18px) center, calc(100% - 13px) center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 30px; }
+
+  .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+  .checkbox-item { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; font-weight: 300; line-height: 1.5; }
+  .checkbox-item input { margin-top: 3px; flex: none; width: 15px; height: 15px; accent-color: var(--teal); }
+
+  .amount-field { display: flex; gap: 8px; }
+  .amount-field select { flex: none; width: 78px; }
+
+  .info-box {
+    background: var(--teal-bg);
+    border: 1px solid rgba(42,140,130,0.28);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .info-box strong { color: var(--teal); font-weight: 600; }
+
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    padding: 18px 26px;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 7px;
+    padding: 11px 18px;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary { background: var(--amber); color: #FFF8ED; border-color: var(--amber); }
+  .btn-primary:hover { background: var(--amber-deep); border-color: var(--amber-deep); }
+
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--ink-faint); }
+
+  .btn-text { background: transparent; color: var(--danger); border-color: transparent; padding: 11px 10px; }
+  .btn-text:hover { text-decoration: underline; }
+
+  .save-note {
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    padding: 0 26px 16px;
+    font-weight: 300;
+  }
+
+  /* ---------- preview ---------- */
+
+  .preview-shell {
+    position: sticky;
+    top: 20px;
+  }
+
+  .preview-shell .panel { padding: 0; overflow: hidden; }
+
+  .one-pager {
+    background: var(--surface);
+    padding: 34px 32px 30px;
+    font-size: 13.5px;
+  }
+
+  .op-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .op-word {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: 0.03em;
+  }
+  .op-word .k-accent { color: var(--amber); }
+
+  .op-doc-label {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-top: 3px;
+  }
+
+  .op-meta {
+    text-align: right;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .op-title-block { margin-bottom: 22px; }
+
+  .op-title-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 19px;
+    margin-bottom: 3px;
+  }
+
+  .op-title-block .op-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  .op-section { margin-bottom: 20px; }
+
+  .op-section-title {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .op-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 18px;
+  }
+
+  .op-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: 1px dotted var(--line);
+    font-size: 13px;
+  }
+  .op-row:last-child { border-bottom: none; }
+  .op-row dt { color: var(--ink-faint); font-weight: 400; flex: none; }
+  .op-row dd { text-align: right; font-weight: 500; }
+
+  .op-fee-highlight {
+    background: rgba(168, 112, 31, 0.08);
+    border: 1px solid rgba(168, 112, 31, 0.3);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 4px;
+  }
+  .op-fee-highlight .op-row { border: none; padding: 3px 0; }
+  .op-fee-highlight .final { font-size: 16px; font-weight: 600; color: var(--amber-deep); }
+
+  .op-list { list-style: none; }
+  .op-list li {
+    display: flex;
+    gap: 9px;
+    padding: 6px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    border-bottom: 1px dotted var(--line);
+  }
+  .op-list li:last-child { border-bottom: none; }
+  .op-list .mark {
+    flex: none;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--teal);
+    margin-top: 5px;
+  }
+  .op-list .mark.confirmed { background: var(--teal); }
+
+  .op-note-block {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+  }
+
+  .op-empty {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  .op-sign {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .op-sign-line {
+    border-top: 1px solid var(--ink);
+    margin-top: 34px;
+    padding-top: 5px;
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  .op-footer {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+
+  .preview-actions {
+    display: flex;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .preview-actions button { flex: 1; }
+
+  .copy-status {
+    font-size: 12px;
+    color: var(--teal);
+    padding: 0 20px 14px;
+    min-height: 1em;
+  }
+
+  footer.site {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 30px 24px 50px;
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-weight: 300;
+    border-top: 1px solid var(--line);
+  }
+  footer.site a { color: var(--ink-faint); text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  /* ---------- print ---------- */
+
+  @media print {
+    @page { size: letter; margin: 0.5in; }
+    header.site, .intro, .layout > .panel:first-child,
+    .save-note, .toolbar, .preview-actions, .copy-status, footer.site {
+      display: none !important;
+    }
+    main { padding: 0; }
+    .layout { display: block; }
+    .preview-shell { position: static; }
+    .panel { border: none !important; border-radius: 0 !important; }
+    .one-pager { padding: 0 !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#builder-form">Skip to form</a>
+
+<header class="site">
+  <div class="brand">
+    <div>
+      <p class="wordmark"><span class="k-accent">K</span>LARO<sup>Booking summaries</sup></p>
+    </div>
+    <p class="tagline">Turn a booking conversation into one clear page — fee, terms, and what you need to do the work well.</p>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <p>KLARO was built for freelancers working Philippine productions — shoots, brand engagements, workshops and trainings — who find it hard to hold the line on terms mid-negotiation. <strong>Fill in the details once; it lays them out as a one-page summary you can send, print, or read from when a client pushes back.</strong> The accommodations section exists because naming what you need to do good work — a quiet room, a confirmed restroom, a support person on set — is a professional spec, not a special favor. It works the same whether or not you're neurodivergent.</p>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <form class="builder" id="builder-form">
+
+        <fieldset>
+          <legend>Freelancer</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">Your name <span class="req">*</span></label>
+              <input type="text" id="f-name" placeholder="e.g. Ana Reyes">
+            </div>
+            <div class="field">
+              <label for="f-role">Role / specialty <span class="opt">optional</span></label>
+              <input type="text" id="f-role" placeholder="e.g. Photographer, MUA, Facilitator">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-email">Email <span class="opt">optional</span></label>
+              <input type="email" id="f-email" placeholder="you@email.com">
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span class="opt">optional</span></label>
+              <input type="text" id="f-phone" placeholder="09XX XXX XXXX">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Client / production</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-client">Client / production company <span class="req">*</span></label>
+              <input type="text" id="f-client" placeholder="e.g. Studio Manila Films">
+            </div>
+            <div class="field">
+              <label for="f-contact">Point of contact <span class="opt">optional</span></label>
+              <input type="text" id="f-contact" placeholder="Name, role">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-project">Project / engagement title <span class="opt">optional</span></label>
+            <input type="text" id="f-project" placeholder="e.g. Q4 brand campaign — product shoot">
+          </div>
+          <div class="field">
+            <label for="f-type">Engagement type</label>
+            <select id="f-type">
+              <option value="Photo / video shoot">Photo / video shoot</option>
+              <option value="Brand engagement / activation">Brand engagement / activation</option>
+              <option value="Workshop / training">Workshop / training</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field" id="f-type-other-wrap" hidden>
+            <label for="f-type-other">Specify engagement type</label>
+            <input type="text" id="f-type-other">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Schedule &amp; location</legend>
+          <div class="field-row thirds">
+            <div class="field">
+              <label for="f-date">Date <span class="req">*</span></label>
+              <input type="date" id="f-date">
+            </div>
+            <div class="field">
+              <label for="f-calltime">Call time <span class="opt">optional</span></label>
+              <input type="time" id="f-calltime">
+            </div>
+            <div class="field">
+              <label for="f-wraptime">Est. wrap time <span class="opt">optional</span></label>
+              <input type="time" id="f-wraptime">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-hours">Expected hours on site <span class="opt">optional</span></label>
+              <input type="number" id="f-hours" min="0" step="0.5" placeholder="e.g. 6">
+              <p class="hint">Include setup and breakdown unless you'll note that separately.</p>
+            </div>
+            <div class="field">
+              <label for="f-overtime">Overtime terms <span class="opt">optional</span></label>
+              <input type="text" id="f-overtime" placeholder="e.g. ₱1,500 / hour beyond 8 hrs">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-venue">Venue name &amp; address <span class="opt">optional</span></label>
+            <input type="text" id="f-venue" placeholder="e.g. Studio 8, BGC Taguig">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Fee &amp; payment</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-fee">Fee <span class="req">*</span></label>
+              <div class="amount-field">
+                <select id="f-currency" aria-label="Currency">
+                  <option value="₱">₱ PHP</option>
+                  <option value="$">$ USD</option>
+                </select>
+                <input type="number" id="f-fee" min="0" step="1" placeholder="e.g. 25000">
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-discount-type">Discount <span class="opt">optional</span></label>
+              <select id="f-discount-type">
+                <option value="none">None</option>
+                <option value="percent">Percentage off</option>
+                <option value="fixed">Fixed amount off</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row" id="f-discount-detail-wrap" hidden>
+            <div class="field">
+              <label for="f-discount-value">Discount value</label>
+              <input type="number" id="f-discount-value" min="0" step="1" placeholder="e.g. 10">
+            </div>
+            <div class="field">
+              <label for="f-discount-reason">Reason for discount</label>
+              <input type="text" id="f-discount-reason" placeholder="e.g. repeat client, nonprofit rate">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-payterms">Payment terms <span class="req">*</span></label>
+            <select id="f-payterms">
+              <option value="50% downpayment, 50% on delivery">50% downpayment, 50% on delivery</option>
+              <option value="50% downpayment, 50% on the day">50% downpayment, 50% on the day</option>
+              <option value="100% upon confirmation">100% upon confirmation</option>
+              <option value="100% on the day">100% on the day</option>
+              <option value="Net 15 after delivery">Net 15 after delivery</option>
+              <option value="Net 30 after delivery">Net 30 after delivery</option>
+              <option value="custom">Custom (specify below)</option>
+            </select>
+          </div>
+          <div class="field" id="f-payterms-custom-wrap" hidden>
+            <label for="f-payterms-custom">Custom payment terms</label>
+            <input type="text" id="f-payterms-custom">
+          </div>
+          <div class="field">
+            <label for="f-paymethod">Payment method <span class="opt">optional</span></label>
+            <input type="text" id="f-paymethod" placeholder="e.g. Bank transfer, GCash">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Accommodations &amp; tech rider</legend>
+          <p class="legend-note">What you need to do the work well — say it plainly, here, before the booking is confirmed.</p>
+          <div class="info-box"><strong>Why this section exists.</strong> Naming a need in advance — a quiet room between calls, a confirmed restroom, an assistant on set — reads as professional prep, not as a favor being asked. Clients plan around clear specs far more easily than around requests made on the day.</div>
+
+          <div class="field">
+            <label for="f-assistant">Assistant / support person</label>
+            <select id="f-assistant">
+              <option value="Not needed">Not needed</option>
+              <option value="Yes — I will bring my own">Yes — I will bring my own</option>
+              <option value="Yes — client to provide">Yes — client to provide</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-holding">Holding / quiet room needed</label>
+              <select id="f-holding">
+                <option value="Unconfirmed — please advise">Unconfirmed — please advise</option>
+                <option value="Yes, needed">Yes, needed</option>
+                <option value="Not needed">Not needed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-restroom">Restroom access nearby</label>
+              <select id="f-restroom">
+                <option value="Unconfirmed — please advise">Unconfirmed — please advise</option>
+                <option value="Confirmed available">Confirmed available</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-food">Food &amp; water on set</label>
+            <select id="f-food">
+              <option value="Provided on set">Provided on set</option>
+              <option value="Freelancer bringing own">Freelancer bringing own</option>
+              <option value="Dietary restrictions apply">Dietary restrictions apply</option>
+              <option value="Unconfirmed — please advise">Unconfirmed — please advise</option>
+            </select>
+          </div>
+          <div class="field" id="f-dietary-wrap" hidden>
+            <label for="f-dietary">Dietary notes</label>
+            <input type="text" id="f-dietary" placeholder="e.g. vegetarian, no nuts">
+          </div>
+
+          <div class="field">
+            <label for="f-breaks">Break schedule <span class="opt">optional</span></label>
+            <input type="text" id="f-breaks" placeholder="e.g. 10 min every 90 minutes">
+          </div>
+
+          <div class="field">
+            <label for="f-sensory">Sensory / environment notes <span class="opt">optional</span></label>
+            <textarea id="f-sensory" placeholder="e.g. advance warning before strobes/flash, moderate noise levels, no unannounced physical contact, crowd size expected"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Communication preferences <span class="opt">optional</span></label>
+            <div class="checkbox-group">
+              <label class="checkbox-item"><input type="checkbox" id="f-comm-callsheet"> Written call sheet at least 24 hours in advance</label>
+              <label class="checkbox-item"><input type="checkbox" id="f-comm-poc"> Single point of contact on site</label>
+              <label class="checkbox-item"><input type="checkbox" id="f-comm-notice"> Advance notice for any schedule changes</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-accom-notes">Additional accommodation notes <span class="opt">optional</span></label>
+            <textarea id="f-accom-notes" placeholder="Anything else the client should know to plan around"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Terms</legend>
+          <div class="field">
+            <label for="f-cancel">Cancellation / rescheduling</label>
+            <select id="f-cancel">
+              <option value="Full fee due if cancelled within 48 hours of call time">Full fee due if cancelled within 48 hours of call time</option>
+              <option value="50% kill fee if cancelled within 72 hours of call time">50% kill fee if cancelled within 72 hours of call time</option>
+              <option value="One reschedule allowed with 5 business days' notice, no penalty">One reschedule allowed with 5 business days' notice, no penalty</option>
+              <option value="custom">Custom (specify below)</option>
+            </select>
+          </div>
+          <div class="field" id="f-cancel-custom-wrap" hidden>
+            <label for="f-cancel-custom">Custom cancellation terms</label>
+            <input type="text" id="f-cancel-custom">
+          </div>
+          <div class="field">
+            <label for="f-notes">Additional notes <span class="opt">optional</span></label>
+            <textarea id="f-notes" placeholder="Anything else worth putting in writing"></textarea>
+          </div>
+        </fieldset>
+
+      </form>
+
+      <p class="save-note" id="save-note">Your entries save automatically in this browser only — nothing is sent anywhere.</p>
+
+      <div class="toolbar">
+        <button type="button" class="btn-text" id="btn-clear">Clear form</button>
+      </div>
+    </div>
+
+    <div class="preview-shell">
+      <div class="panel">
+        <div id="preview"></div>
+        <div class="preview-actions">
+          <button type="button" class="btn-primary" id="btn-print">Print / save as PDF</button>
+          <button type="button" class="btn-ghost" id="btn-copy">Copy as text</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <p>KLARO is a free tool for freelancers to write clearer bookings. Nothing you enter leaves your browser. Built alongside <a href="https://sycipintegrative.com" target="_blank" rel="noopener">SyCip Integrative</a>, a neurodiversity-informed coaching practice — where advocating for your own working terms is part of the work.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "klaro-draft-v1";
+
+  var fieldIds = [
+    "f-name","f-role","f-email","f-phone",
+    "f-client","f-contact","f-project","f-type","f-type-other",
+    "f-date","f-calltime","f-wraptime","f-hours","f-overtime","f-venue",
+    "f-currency","f-fee","f-discount-type","f-discount-value","f-discount-reason",
+    "f-payterms","f-payterms-custom","f-paymethod",
+    "f-assistant","f-holding","f-restroom","f-food","f-dietary","f-breaks","f-sensory",
+    "f-comm-callsheet","f-comm-poc","f-comm-notice","f-accom-notes",
+    "f-cancel","f-cancel-custom","f-notes"
+  ];
+
+  var checkboxIds = ["f-comm-callsheet","f-comm-poc","f-comm-notice"];
+
+  function $(id) { return document.getElementById(id); }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function readState() {
+    var state = {};
+    fieldIds.forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      state[id] = checkboxIds.indexOf(id) > -1 ? el.checked : el.value;
+    });
+    return state;
+  }
+
+  function writeState(state) {
+    fieldIds.forEach(function (id) {
+      var el = $(id);
+      if (!el || !(id in state)) return;
+      if (checkboxIds.indexOf(id) > -1) el.checked = !!state[id];
+      else el.value = state[id];
+    });
+  }
+
+  function save() {
+    var state = readState();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function load() {
+    var raw;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { raw = null; }
+    if (!raw) return;
+    try { writeState(JSON.parse(raw)); } catch (e) {}
+  }
+
+  function toggleConditionals() {
+    $("f-type-other-wrap").hidden = $("f-type").value !== "Other";
+    $("f-discount-detail-wrap").hidden = $("f-discount-type").value === "none";
+    $("f-payterms-custom-wrap").hidden = $("f-payterms").value !== "custom";
+    $("f-cancel-custom-wrap").hidden = $("f-cancel").value !== "custom";
+    $("f-dietary-wrap").hidden = $("f-food").value !== "Dietary restrictions apply";
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "";
+    var parts = iso.split("-");
+    if (parts.length !== 3) return iso;
+    var d = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]));
+    return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  }
+
+  function formatTime(t) {
+    if (!t) return "";
+    var parts = t.split(":");
+    if (parts.length < 2) return t;
+    var h = +parts[0], m = parts[1];
+    var suffix = h >= 12 ? "PM" : "AM";
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ":" + m + " " + suffix;
+  }
+
+  function money(currency, amount) {
+    if (amount === "" || amount == null || isNaN(amount)) return "";
+    var n = Number(amount);
+    return currency + n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+
+  function computeFee(s) {
+    var base = parseFloat(s["f-fee"]);
+    if (isNaN(base)) return null;
+    var result = { base: base, discountLabel: "", final: base };
+    if (s["f-discount-type"] === "percent") {
+      var pct = parseFloat(s["f-discount-value"]);
+      if (!isNaN(pct) && pct > 0) {
+        var off = base * (pct / 100);
+        result.final = base - off;
+        result.discountLabel = pct + "% off" + (s["f-discount-reason"] ? " — " + s["f-discount-reason"] : "");
+      }
+    } else if (s["f-discount-type"] === "fixed") {
+      var amt = parseFloat(s["f-discount-value"]);
+      if (!isNaN(amt) && amt > 0) {
+        result.final = Math.max(0, base - amt);
+        result.discountLabel = money(s["f-currency"] || "₱", amt) + " off" + (s["f-discount-reason"] ? " — " + s["f-discount-reason"] : "");
+      }
+    }
+    return result;
+  }
+
+  function opRow(label, value) {
+    if (!value) return "";
+    return '<div class="op-row"><dt>' + escapeHtml(label) + '</dt><dd>' + escapeHtml(value) + '</dd></div>';
+  }
+
+  function opListItem(label, confirmed) {
+    return '<li><span class="mark' + (confirmed ? ' confirmed' : '') + '"></span><span>' + label + '</span></li>';
+  }
+
+  function render() {
+    var s = readState();
+
+    var engagementType = s["f-type"] === "Other" ? (s["f-type-other"] || "Other") : s["f-type"];
+    var payTerms = s["f-payterms"] === "custom" ? (s["f-payterms-custom"] || "") : s["f-payterms"];
+    var cancelTerms = s["f-cancel"] === "custom" ? (s["f-cancel-custom"] || "") : s["f-cancel"];
+    var currency = s["f-currency"] || "₱";
+    var fee = computeFee(s);
+
+    var todayStr = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+
+    var html = "";
+
+    html += '<div class="one-pager">';
+
+    html += '<div class="op-header">' +
+      '<div><p class="op-word"><span class="k-accent">K</span>LARO</p><p class="op-doc-label">Booking summary</p></div>' +
+      '<div class="op-meta">Prepared ' + escapeHtml(todayStr) + '</div>' +
+      '</div>';
+
+    html += '<div class="op-title-block">' +
+      '<h2>' + escapeHtml(s["f-project"] || engagementType || "Booking summary") + '</h2>' +
+      '<p class="op-sub">' + escapeHtml(s["f-name"] || "Freelancer name") + (s["f-role"] ? " · " + escapeHtml(s["f-role"]) : "") +
+        (s["f-client"] ? " &nbsp;for&nbsp; " + escapeHtml(s["f-client"]) : "") + '</p>' +
+      '</div>';
+
+    // Parties
+    var partiesRows = opRow("Freelancer", s["f-name"]) + opRow("Contact", [s["f-email"], s["f-phone"]].filter(Boolean).join(" · ")) +
+      opRow("Client / production", s["f-client"]) + opRow("Point of contact", s["f-contact"]) +
+      opRow("Engagement type", engagementType);
+    if (partiesRows) {
+      html += '<div class="op-section"><p class="op-section-title">Parties &amp; engagement</p><dl>' + partiesRows + '</dl></div>';
+    }
+
+    // Schedule
+    var schedRows = opRow("Date", formatDate(s["f-date"])) +
+      opRow("Call time", formatTime(s["f-calltime"])) +
+      opRow("Est. wrap", formatTime(s["f-wraptime"])) +
+      opRow("Expected hours on site", s["f-hours"] ? s["f-hours"] + " hrs" : "") +
+      opRow("Overtime", s["f-overtime"]) +
+      opRow("Venue", s["f-venue"]);
+    html += '<div class="op-section"><p class="op-section-title">Schedule &amp; location</p>' +
+      (schedRows ? '<dl>' + schedRows + '</dl>' : '<p class="op-empty">Add a date to complete this section.</p>') +
+      '</div>';
+
+    // Fee
+    html += '<div class="op-section"><p class="op-section-title">Fee &amp; payment</p>';
+    if (fee) {
+      html += '<div class="op-fee-highlight">' +
+        '<div class="op-row"><dt>Base fee</dt><dd>' + escapeHtml(money(currency, fee.base)) + '</dd></div>' +
+        (fee.discountLabel ? '<div class="op-row"><dt>Discount</dt><dd>' + escapeHtml(fee.discountLabel) + '</dd></div>' : '') +
+        '<div class="op-row final"><dt>Total fee</dt><dd>' + escapeHtml(money(currency, fee.final)) + '</dd></div>' +
+        '</div>';
+    } else {
+      html += '<p class="op-empty">Add a fee amount to complete this section.</p>';
+    }
+    var payRows = opRow("Payment terms", payTerms) + opRow("Payment method", s["f-paymethod"]);
+    if (payRows) html += '<dl style="margin-top:8px">' + payRows + '</dl>';
+    html += '</div>';
+
+    // Accommodations
+    var accomItems = "";
+    accomItems += opListItem("Assistant / support: <strong>" + escapeHtml(s["f-assistant"] || "Not specified") + "</strong>", s["f-assistant"] && s["f-assistant"] !== "Not needed");
+    accomItems += opListItem("Holding / quiet room: <strong>" + escapeHtml(s["f-holding"] || "Not specified") + "</strong>", s["f-holding"] === "Yes, needed");
+    accomItems += opListItem("Restroom access: <strong>" + escapeHtml(s["f-restroom"] || "Not specified") + "</strong>", s["f-restroom"] === "Confirmed available");
+    var foodLabel = s["f-food"] || "Not specified";
+    if (s["f-food"] === "Dietary restrictions apply" && s["f-dietary"]) foodLabel += " (" + s["f-dietary"] + ")";
+    accomItems += opListItem("Food &amp; water: <strong>" + escapeHtml(foodLabel) + "</strong>", !!s["f-food"] && s["f-food"] !== "Unconfirmed — please advise");
+    if (s["f-breaks"]) accomItems += opListItem("Breaks: <strong>" + escapeHtml(s["f-breaks"]) + "</strong>", true);
+
+    var comms = [];
+    if (s["f-comm-callsheet"]) comms.push("Written call sheet ≥24h in advance");
+    if (s["f-comm-poc"]) comms.push("Single point of contact on site");
+    if (s["f-comm-notice"]) comms.push("Advance notice for schedule changes");
+    if (comms.length) accomItems += opListItem("Communication: <strong>" + escapeHtml(comms.join("; ")) + "</strong>", true);
+
+    html += '<div class="op-section"><p class="op-section-title">Accommodations &amp; tech rider</p><ul class="op-list">' + accomItems + '</ul>';
+    if (s["f-sensory"]) html += '<p class="op-note-block" style="margin-top:10px"><strong>Sensory / environment notes:</strong> ' + escapeHtml(s["f-sensory"]) + '</p>';
+    if (s["f-accom-notes"]) html += '<p class="op-note-block" style="margin-top:8px">' + escapeHtml(s["f-accom-notes"]) + '</p>';
+    html += '</div>';
+
+    // Terms
+    var termsRows = opRow("Cancellation / rescheduling", cancelTerms);
+    if (termsRows || s["f-notes"]) {
+      html += '<div class="op-section"><p class="op-section-title">Terms</p>';
+      if (termsRows) html += '<dl>' + termsRows + '</dl>';
+      if (s["f-notes"]) html += '<p class="op-note-block" style="margin-top:8px">' + escapeHtml(s["f-notes"]) + '</p>';
+      html += '</div>';
+    }
+
+    html += '<div class="op-sign"><div class="op-sign-line">Freelancer signature / date</div><div class="op-sign-line">Client signature / date</div></div>';
+
+    html += '<div class="op-footer">Generated with KLARO — booking clarity for Philippine production freelancers</div>';
+
+    html += '</div>';
+
+    $("preview").innerHTML = html;
+  }
+
+  function toPlainText() {
+    var s = readState();
+    var engagementType = s["f-type"] === "Other" ? (s["f-type-other"] || "Other") : s["f-type"];
+    var payTerms = s["f-payterms"] === "custom" ? (s["f-payterms-custom"] || "") : s["f-payterms"];
+    var cancelTerms = s["f-cancel"] === "custom" ? (s["f-cancel-custom"] || "") : s["f-cancel"];
+    var currency = s["f-currency"] || "₱";
+    var fee = computeFee(s);
+
+    var lines = [];
+    lines.push("KLARO — BOOKING SUMMARY");
+    lines.push((s["f-project"] || engagementType || "Booking") );
+    lines.push("");
+    lines.push("FREELANCER: " + (s["f-name"] || "—") + (s["f-role"] ? " (" + s["f-role"] + ")" : ""));
+    if (s["f-email"] || s["f-phone"]) lines.push("CONTACT: " + [s["f-email"], s["f-phone"]].filter(Boolean).join(" · "));
+    lines.push("CLIENT: " + (s["f-client"] || "—"));
+    if (s["f-contact"]) lines.push("POINT OF CONTACT: " + s["f-contact"]);
+    lines.push("ENGAGEMENT TYPE: " + (engagementType || "—"));
+    lines.push("");
+    lines.push("SCHEDULE & LOCATION");
+    lines.push("Date: " + (formatDate(s["f-date"]) || "—"));
+    if (s["f-calltime"]) lines.push("Call time: " + formatTime(s["f-calltime"]));
+    if (s["f-wraptime"]) lines.push("Est. wrap: " + formatTime(s["f-wraptime"]));
+    if (s["f-hours"]) lines.push("Expected hours on site: " + s["f-hours"] + " hrs");
+    if (s["f-overtime"]) lines.push("Overtime: " + s["f-overtime"]);
+    if (s["f-venue"]) lines.push("Venue: " + s["f-venue"]);
+    lines.push("");
+    lines.push("FEE & PAYMENT");
+    if (fee) {
+      lines.push("Base fee: " + money(currency, fee.base));
+      if (fee.discountLabel) lines.push("Discount: " + fee.discountLabel);
+      lines.push("Total fee: " + money(currency, fee.final));
+    } else {
+      lines.push("Fee: —");
+    }
+    lines.push("Payment terms: " + (payTerms || "—"));
+    if (s["f-paymethod"]) lines.push("Payment method: " + s["f-paymethod"]);
+    lines.push("");
+    lines.push("ACCOMMODATIONS & TECH RIDER");
+    lines.push("- Assistant / support: " + (s["f-assistant"] || "Not specified"));
+    lines.push("- Holding / quiet room: " + (s["f-holding"] || "Not specified"));
+    lines.push("- Restroom access: " + (s["f-restroom"] || "Not specified"));
+    var foodLabel = s["f-food"] || "Not specified";
+    if (s["f-food"] === "Dietary restrictions apply" && s["f-dietary"]) foodLabel += " (" + s["f-dietary"] + ")";
+    lines.push("- Food & water: " + foodLabel);
+    if (s["f-breaks"]) lines.push("- Breaks: " + s["f-breaks"]);
+    var comms = [];
+    if (s["f-comm-callsheet"]) comms.push("Written call sheet ≥24h in advance");
+    if (s["f-comm-poc"]) comms.push("Single point of contact on site");
+    if (s["f-comm-notice"]) comms.push("Advance notice for schedule changes");
+    if (comms.length) lines.push("- Communication: " + comms.join("; "));
+    if (s["f-sensory"]) lines.push("- Sensory / environment notes: " + s["f-sensory"]);
+    if (s["f-accom-notes"]) lines.push("- Additional notes: " + s["f-accom-notes"]);
+    lines.push("");
+    lines.push("TERMS");
+    lines.push("Cancellation / rescheduling: " + (cancelTerms || "—"));
+    if (s["f-notes"]) lines.push("Additional notes: " + s["f-notes"]);
+    lines.push("");
+    lines.push("Generated with KLARO");
+
+    return lines.join("\n");
+  }
+
+  function onInput() {
+    toggleConditionals();
+    render();
+    save();
+  }
+
+  document.getElementById("builder-form").addEventListener("input", onInput);
+  document.getElementById("builder-form").addEventListener("change", onInput);
+
+  $("btn-print").addEventListener("click", function () { window.print(); });
+
+  $("btn-copy").addEventListener("click", function () {
+    var text = toPlainText();
+    var status = $("copy-status");
+    function ok() { status.textContent = "Copied to clipboard."; setTimeout(function () { status.textContent = ""; }, 3000); }
+    function fail() { status.textContent = "Couldn't copy automatically — select and copy the preview text manually."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fail);
+    } else {
+      fail();
+    }
+  });
+
+  $("btn-clear").addEventListener("click", function () {
+    if (!window.confirm("Clear all fields? This can't be undone.")) return;
+    document.getElementById("builder-form").reset();
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    toggleConditionals();
+    render();
+  });
+
+  load();
+  toggleConditionals();
+  render();
+})();
+</script>
+</body>
+</html>
